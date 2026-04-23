@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "storeSlug": "fenghua-beef-noodle",
+  "storeName": "奉化牛肉面 · 本地开发",
+  "operator": "Yonsoon Dev",
+  "address": "localhost",
+  "packManifest": "http://localhost:8787/manifest.json",
+  "mcpEndpoint": "http://localhost:8787/mcp",
+  "trustedAgents": ["*"],
+  "rateLimit": { "perMinute": 60, "perDay": 2000 },
+  "contact": { "email": "dev@yonsoon.ai" }
+}

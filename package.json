@@ -1,0 +1,29 @@
+{
+  "name": "@yonsoon/customer-agent-demo-ts",
+  "version": "0.1.0",
+  "description": "Reference customer-side agent that discovers a Yonsoon-published store via YWKSD v1, verifies the pack signature, and walks an order through MCP.",
+  "type": "module",
+  "bin": {
+    "yonsoon-customer-demo": "./src/main.ts"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "kleur": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.8"
+  },
+  "license": "Apache-2.0"
+}
