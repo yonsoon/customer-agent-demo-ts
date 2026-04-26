@@ -18,14 +18,14 @@ export const TRUSTED_PUBLISHERS: TrustedPublisher[] = [
     name: 'Yonsoon',
     url: 'https://yonsoon.ai',
     role: 'official',
-    publicKey: '',
+    publicKey: 'oAFhwd+cuzEJUkR+xhFNyaDgwVJVzTUfzgsTSuSuYJE=',
   },
   {
     id: 'yonsoon-ci',
     name: 'Yonsoon CI',
     url: 'https://yonsoon.ai',
     role: 'official',
-    publicKey: '',
+    publicKey: 'e8JI5d9Ydfe3zUhAiFZ0PxoxwjE0gOQOSKBoT63RG7Q=',
   },
 ];
 

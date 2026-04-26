@@ -24,14 +24,21 @@ const signManifest = (manifest: PackManifest, privateKey: KeyObject) => {
 
 describe('verifyManifest', () => {
   it('returns Unverified when the publisher is in placeholder phase', () => {
-    const manifest: PackManifest = {
-      slug: 's',
-      signature: { algorithm: 'ed25519', publicKeyId: 'yonsoon-official', value: 'AAA' },
-    };
-    const r = verifyManifest(manifest);
-    expect(r.verified).toBe(false);
-    expect(r.reason).toMatch(/no public key configured/);
-    expect(r.publisherId).toBe('yonsoon-official');
+    const entry = TRUSTED_PUBLISHERS.find((p) => p.id === 'yonsoon-official')!;
+    const original = entry.publicKey;
+    entry.publicKey = '';
+    try {
+      const manifest: PackManifest = {
+        slug: 's',
+        signature: { algorithm: 'ed25519', publicKeyId: 'yonsoon-official', value: 'AAA' },
+      };
+      const r = verifyManifest(manifest);
+      expect(r.verified).toBe(false);
+      expect(r.reason).toMatch(/no public key configured/);
+      expect(r.publisherId).toBe('yonsoon-official');
+    } finally {
+      entry.publicKey = original;
+    }
   });
 
   it('verifies a signed manifest when the publisher key is populated', async () => {
